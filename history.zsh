@@ -6,7 +6,7 @@
 # Helper function to get all history matches for a pattern
 _history_get_matches() {
   local pattern="$1"
-  local matches=(${(f)"$(fc -ln 0 | grep "$pattern")"})
+  local matches=(${(f)"$(fc -ln 0 | grep -F -e "$pattern")"})
   echo "${matches[@]}"
 }
 
@@ -26,7 +26,7 @@ pattern-search-backward() {
 
   if [[ -n $pattern_search_pattern ]]; then
     # Get all history matches for the pattern
-    local matches=(${(f)"$(fc -ln 0 | grep "$pattern_search_pattern")"})
+    local matches=(${(f)"$(fc -ln 0 | grep -F -e "$pattern_search_pattern")"})
 
     if [[ ${#matches} -gt 0 ]]; then
       # Initialize position to one past the newest match on first search
@@ -54,7 +54,7 @@ pattern-search-forward() {
   fi
 
   # Get all history matches for the pattern
-  local matches=(${(f)"$(fc -ln 0 | grep "$pattern_search_pattern")"})
+  local matches=(${(f)"$(fc -ln 0 | grep -F -e "$pattern_search_pattern")"})
 
   if [[ ${#matches} -gt 0 ]]; then
     # Initialize position to the oldest match on first search
