@@ -155,7 +155,9 @@ Advanced history search capabilities with multiple search modes:
 - **Pattern Search:**
   - `Ctrl+Page Up` (with Shift) - Search for pattern anywhere in command history (backward)
   - `Ctrl+Page Down` (with Shift) - Search for pattern anywhere in command history (forward)
-  - Type a pattern, then use the keybindings to cycle through matches
+  - Type any part of a command, then use the keybindings to cycle through matches
+  - The text is searched exactly as typed: characters like `.`, `*`, `$`, `[` or a leading `-` have
+    no special meaning and need no escaping (e.g. `$HOME/.z`, `*.log`, `-la`)
 
 **Usage:** Type part of a command, then use the keybindings to search through history.
 
@@ -222,7 +224,17 @@ Homebrew package manager enhancements:
 - `brewuy()` - Smart upgrade that:
   - Updates Homebrew
   - Checks for outdated formulae and casks separately
-  - Lists them one per line with versions, in place of `brew update`'s name-only columns
+  - Lists them one per line with versions, in place of `brew update`'s name-only columns:
+    ```
+    ==> Outdated Formulae
+    awscli (2.44.9) < 2.44.11
+    tmux (3.8a) < 3.8b
+
+    ==> Outdated Casks
+    thaw@beta (3.1.0-beta.2) != 3.1.0-rc.2
+    ```
+  - Hides build numbers in cask versions (`1.2.3,456` shows as `1.2.3`) unless only the build
+    changed, and keeps pre-release suffixes such as `-beta.2` or `-rc.1`
   - Only upgrades if there are updates available
   - Shows formatted output of what was updated
   - Displays separate lists for formulae and casks
