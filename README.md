@@ -222,6 +222,7 @@ Homebrew package manager enhancements:
 - `brewuy()` - Smart upgrade that:
   - Updates Homebrew
   - Checks for outdated formulae and casks separately
+  - Lists them one per line with versions, in place of `brew update`'s name-only columns
   - Only upgrades if there are updates available
   - Shows formatted output of what was updated
   - Displays separate lists for formulae and casks
